@@ -1,0 +1,12 @@
+flowchart TD
+  A[Kali Linux - authorized test VM] -->|HTTP :80| B[SafeLine WAF 9.4.4]
+  B -->|Reverse proxy permitted requests| C[Python test backend :8080]
+  B -->|HTTP access logs| D[Nginx access.log]
+  D --> E[Wazuh 4.14.9 log collector]
+  E --> F[Custom SafeLine decoder]
+  F --> G[Wazuh rules 100500-100504]
+  G --> H[Security alerts]
+  H -.->|Active Response tested; now disabled| I[firewall-drop]
+  A -.->|Direct :8080 denied| J[iptables]
+  J -.-> C
+  K[systemd backend-protection service] -->|Restores DROP at boot| J
