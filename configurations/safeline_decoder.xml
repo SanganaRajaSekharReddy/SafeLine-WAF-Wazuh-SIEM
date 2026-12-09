@@ -1,0 +1,9 @@
+<!-- Reconstructed from the verified lab configuration; review against your live system before deployment. -->
+<decoder name="safeline-access">
+  <prematch type="pcre2">^\d+\.\d+\.\d+\.\d+ - - \[</prematch>
+</decoder>
+<decoder name="safeline-access-fields">
+  <parent>safeline-access</parent>
+  <regex type="pcre2">^(\S+) - - \[([^\]]+)\] "([^"]+)" "(\S+) (\S+) ([^"]+)" (\d+) (\d+) "([^"]*)" "([^"]*)" "([^"]*)"</regex>
+  <order>srcip,event_time,host,method,url,protocol,status,bytes,referer,user_agent,extra</order>
+</decoder>
